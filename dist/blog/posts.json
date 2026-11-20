@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-11-06T10:55:25+00:00",
+  "updatedAt": "2026-11-20T12:55:27+00:00",
   "checkedMonth": "2026-11",
   "posts": [
+    {
+      "id": "224484711808",
+      "title": "수원 영통구 화성 안녕동 요양보호사 방문요양서비스 신청 방법과 장기요양등급 안내",
+      "url": "https://blog.naver.com/gilbert61/224484711808",
+      "date": "2026.11.20",
+      "image": "latest-224484711808.png"
+    },
     {
       "id": "224467075975",
       "title": "화성 병점동 안녕동 기안동 방문요양서비스, 장기요양등급 신청부터 이용 방법까지",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224459194783",
       "date": "2026.10.30",
       "image": "latest-224459194783.png"
-    },
-    {
-      "id": "224456485020",
-      "title": "[화성시 봉담 방문요양] 다함재가복지센터, 오늘은 우리도 쉬어가는 날!  영화관람으로 행복 충전 ❤️",
-      "url": "https://blog.naver.com/gilbert61/224456485020",
-      "date": "2026.10.28",
-      "image": "latest-224456485020.jpg"
     }
   ]
 }
