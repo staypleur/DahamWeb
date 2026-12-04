@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-11-27T02:12:07+00:00",
+  "updatedAt": "2026-12-04T09:42:30+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224503673387",
+      "title": "화성 병점동 요양보호사 기배동 기안동 방문요양 비용 및 신청 방법",
+      "url": "https://blog.naver.com/gilbert61/224503673387",
+      "date": "2026.12.04",
+      "image": "latest-224503673387.png"
+    },
     {
       "id": "224494292075",
       "title": "수원 화성 안녕동 기안동 방문요양서비스 노인장기요양보험제도와 돌봄 지원 안내",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224484711808",
       "date": "2026.11.20",
       "image": "latest-224484711808.png"
-    },
-    {
-      "id": "224467075975",
-      "title": "화성 병점동 안녕동 기안동 방문요양서비스, 장기요양등급 신청부터 이용 방법까지",
-      "url": "https://blog.naver.com/gilbert61/224467075975",
-      "date": "2026.11.06",
-      "image": "latest-224467075975.png"
     }
   ]
 }
