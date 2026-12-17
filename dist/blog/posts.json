@@ -1,11 +1,18 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-14T07:57:08+00:00",
+  "updatedAt": "2026-12-17T16:37:01+00:00",
   "checkedMonth": "2026-12",
   "posts": [
     {
+      "id": "224520669362",
+      "title": "수원 방문요양·화성 방문요양, 요양보호사가 하는 일은 어디까지일까요?",
+      "url": "https://blog.naver.com/gilbert61/224520669362",
+      "date": "2026.12.17",
+      "image": "latest-224520669362.png"
+    },
+    {
       "id": "224515115984",
-      "title": "화성 봉담 방문요양, 부모님 요양보호사 신청 방법과 주 5회 이용 비용 상담",
+      "title": "화성 봉담 방문요양, 부모님 요양보호사 신청 방법과 주 5회·6회 이용 비용 상담",
       "url": "https://blog.naver.com/gilbert61/224515115984",
       "date": "2026.12.14",
       "image": "latest-224515115984.png"
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224512238200",
       "date": "2026.12.11",
       "image": "latest-224512238200.png"
-    },
-    {
-      "id": "224503673387",
-      "title": "화성 병점동 요양보호사 기배동 기안동 방문요양 비용 및 신청 방법",
-      "url": "https://blog.naver.com/gilbert61/224503673387",
-      "date": "2026.12.04",
-      "image": "latest-224503673387.png"
     }
   ]
 }
