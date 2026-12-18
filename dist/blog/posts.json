@@ -1,28 +1,28 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-17T16:37:01+00:00",
+  "updatedAt": "2026-12-18T06:37:45+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224521644479",
+      "title": "화성 향남 방문요양서비스 이용 대상과 신청 방법",
+      "url": "https://blog.naver.com/gilbert61/224521644479",
+      "date": "2026.12.18",
+      "image": "latest-224521644479.png"
+    },
+    {
+      "id": "224521643270",
+      "title": "화성 기안동 방문요양서비스 거동이 불편한 부모님을 위한 재가요양 지원 범위",
+      "url": "https://blog.naver.com/gilbert61/224521643270",
+      "date": "2026.12.18",
+      "image": "latest-224521643270.png"
+    },
     {
       "id": "224520669362",
       "title": "수원 방문요양·화성 방문요양, 요양보호사가 하는 일은 어디까지일까요?",
       "url": "https://blog.naver.com/gilbert61/224520669362",
       "date": "2026.12.17",
       "image": "latest-224520669362.png"
-    },
-    {
-      "id": "224515115984",
-      "title": "화성 봉담 방문요양, 부모님 요양보호사 신청 방법과 주 5회·6회 이용 비용 상담",
-      "url": "https://blog.naver.com/gilbert61/224515115984",
-      "date": "2026.12.14",
-      "image": "latest-224515115984.png"
-    },
-    {
-      "id": "224512238200",
-      "title": "화성 병점동 안녕동 방문요양서비스 장기요양등급 신청 방법과 이용 절차",
-      "url": "https://blog.naver.com/gilbert61/224512238200",
-      "date": "2026.12.11",
-      "image": "latest-224512238200.png"
     }
   ]
 }
