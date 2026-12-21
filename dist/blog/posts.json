@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-20T06:22:41+00:00",
+  "updatedAt": "2026-12-21T02:08:40+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224524594021",
+      "title": "화성 기배동·안녕동 방문요양, 장기요양등급 신청 전에도 상담할 수 있나요?",
+      "url": "https://blog.naver.com/gilbert61/224524594021",
+      "date": "2026.12.21",
+      "image": "latest-224524594021.png"
+    },
     {
       "id": "224523833380",
       "title": "화성시 기안동 방문요양, 장기요양등급 받은 후 요양보호사 선생님은 어떻게 모시나요?",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224521644479",
       "date": "2026.12.18",
       "image": "latest-224521644479.png"
-    },
-    {
-      "id": "224521643270",
-      "title": "화성 기안동 방문요양서비스 거동이 불편한 부모님을 위한 재가요양 지원 범위",
-      "url": "https://blog.naver.com/gilbert61/224521643270",
-      "date": "2026.12.18",
-      "image": "latest-224521643270.png"
     }
   ]
 }
