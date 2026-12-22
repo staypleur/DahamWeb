@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-21T02:08:40+00:00",
+  "updatedAt": "2026-12-22T08:56:32+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224526355555",
+      "title": "65세 이상 혜택, 기초연금 통신비 감면과 복지멤버십 신청 방법",
+      "url": "https://blog.naver.com/gilbert61/224526355555",
+      "date": "2026.12.22",
+      "image": "latest-224526355555.png"
+    },
     {
       "id": "224524594021",
       "title": "화성 기배동·안녕동 방문요양, 장기요양등급 신청 전에도 상담할 수 있나요?",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224523833380",
       "date": "2026.12.20",
       "image": "latest-224523833380.png"
-    },
-    {
-      "id": "224521644479",
-      "title": "화성 향남 방문요양서비스 이용 대상과 신청 방법",
-      "url": "https://blog.naver.com/gilbert61/224521644479",
-      "date": "2026.12.18",
-      "image": "latest-224521644479.png"
     }
   ]
 }
