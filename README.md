@@ -8,7 +8,7 @@
 
 - **프로젝트 형태:** 개인 프로젝트
 - **담당 범위:** 기획, 화면 구성, 프런트엔드 구현, 블로그 갱신 자동화, 배포 및 검색엔진 등록
-- **사이트:** [dahamcare.kr](https://dahamcare.kr) — 기존 운영 도메인. 현재 가용성은 별도 확인이 필요합니다.
+- **사이트:** [dahamcare.kr](https://dahamcare.kr) — Cloudflare Workers 정적 호스팅으로 운영. `www.dahamcare.kr`도 연결되어 있습니다.
 - **핵심 코드:** [화면](dist/index.html) · [사용자 인터랙션](dist/script.js) · [RSS 수집기](scripts/update_blog.py) · [자동 갱신 워크플로](.github/workflows/update-blog.yml)
 
 ## 프로젝트의 목적
@@ -34,7 +34,7 @@
 | Python 표준 라이브러리 | 별도 패키지 설치 없이 RSS 파싱·이미지 다운로드·JSON 저장 |
 | GitHub Actions | 매시간 RSS 확인과 변경 데이터 커밋 자동화 |
 | GitHub Raw / JSON | 공개 소식 데이터를 웹사이트 배포와 분리하여 제공 |
-| Caddy / Mac mini | 기존 배포 기록에 기재된 정적 파일 운영 환경 |
+| Cloudflare Workers Static Assets | GitHub 연동으로 `dist/` 자동 배포. 개인 서버 전원과 집 인터넷에 의존하지 않고 운영 |
 
 ## 동작 구조
 
@@ -104,11 +104,11 @@ scripts/           블로그 수집기와 로컬 검증 스크립트
 
 ## 배포 경험과 남은 과제
 
-기존 작업 기록에는 Sites 게시, Mac mini·Caddy와 도메인 연결, Google Search Console·네이버 서치어드바이저 등록 및 사이트맵 제출이 남아 있습니다. 현재 서버 상태와 검색 노출, 성능 점수는 이번 정리에서 확인하지 않았습니다. [배포·운영 문서](docs/DEPLOYMENT.md)에 확인 범위와 운영 절차를 정리했습니다.
+Sites 게시와 Mac mini·Caddy 자체 호스팅을 거쳐 Cloudflare Workers Static Assets로 이전했습니다. 사용자는 Mac mini 서버를 끈 상태에서 대표 주소와 `www` 주소의 정상 표시를 확인했고, 홈페이지용 공유기 포트포워딩도 해제했습니다. Google·네이버 검색등록 기록과 이전 확인 범위, 현재 배포 설정은 [배포·운영 문서](docs/DEPLOYMENT.md)에 정리했습니다. 검색 순위와 성능 점수는 별도로 측정하지 않았습니다.
 
-- 화면 변경은 서버의 사이트 사본 갱신이 필요합니다. 현재 저장소에 화면 자동 배포 워크플로는 없습니다.
+- 화면 변경은 GitHub `main`에 올리면 Cloudflare Git 연동으로 배포됩니다. Cloudflare에서 성공 상태와 반영 커밋을 확인합니다. 별도 화면 배포 Actions 파일은 없습니다.
 - 문의 데이터베이스·회원 인증·예약 기능은 구현하지 않았으며, 상담은 외부 채널로 연결합니다.
-- 실제 센터 사진 교체와 운영시간 확인, 배포 환경 재현 문서 보강이 남아 있습니다.
+- 실제 센터 사진 교체와 운영시간 확인, 이전 내부 접속용 hosts 설정 삭제 완료 확인이 남아 있습니다.
 - 접근성·성능 수치는 측정 후 추가할 예정입니다.
 
 [블로그 자동 갱신 상세](docs/BLOG_AUTO_UPDATE.md) · [콘텐츠 반영 근거](docs/BLOG_REVIEW.md)
