@@ -1556,3 +1556,64 @@ footer .brand-wordmark strong {
 .news-grid h3 {
   overflow-wrap:anywhere
 }
+
+/* 상담과 이용 안내 */
+html { scroll-padding-bottom:112px }
+.hero .actions .button {
+  font-size:16px;
+  gap:8px;
+  min-height:52px;
+  border-radius:10px
+}
+.hero .actions .outline {
+  background:#ffffffed;
+  border-color:#748d51;
+  color:#395416
+}
+.hero .actions .outline:hover { background:#edf4dd }
+.quick-consult { background:white; border-radius:18px }
+.quick-consult a {
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+  border-radius:11px;
+  min-height:60px
+}
+.quick-phone div { display:grid; text-align:left }
+.quick-phone span { font-size:14px; line-height:1.4 }
+.quick-phone strong { font-size:18px; line-height:1.35 }
+.quick-talk { font-size:16px; color:#284e20; background:#def3d6 }
+.quick-talk:hover { background:#c8ebbe }
+.guide-content li span,.steps p,.guide-bottom p,.map-address,
+.section-heading>p,.service-grid details,.process-note,.guide-options button {
+  font-size:16px;
+  line-height:1.7
+}
+.guide-bottom small,.map-note,.location small,.copy-status { font-size:14px }
+.copy-address { min-height:44px; font-size:16px }
+
+@media(max-width:720px) {
+  body { padding-bottom:calc(96px + env(safe-area-inset-bottom)) }
+  .quick-consult {
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    gap:8px;
+    border-radius:0;
+    box-shadow:0 -4px 20px #30442214
+  }
+  .quick-consult a { padding:7px 4px; gap:6px }
+  .quick-consult .quick-phone { flex:1.2 }
+  .hero-description { font-size:16px; line-height:1.8; text-wrap:pretty }
+  .hero .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+  .hero .actions .button { padding:12px 4px }
+  .hero-note,.shortcut a>span:last-child,.shortcut-number { font-size:14px }
+  .header nav { font-size:clamp(13px,3.6vw,16px) }
+  .header nav a { min-height:44px; display:flex; align-items:center }
+  .guide-options button { line-height:1.45; text-wrap:balance }
+}
+@media(max-width:374px) {
+  .quick-phone strong { font-size:16px }
+  .quick-consult svg { width:18px }
+  .quick-talk { font-size:15px }
+  .header nav a { padding-inline:3px }
+  .hero-description br { display:none }
+}
