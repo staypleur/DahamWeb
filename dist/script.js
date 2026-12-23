@@ -61,3 +61,15 @@ async function refreshBlogCards(root) {
   await refreshBlogCards(blogDataRoot);
 })();
 setInterval(() => refreshBlogCards(blogDataRoot), 900000);
+
+// Open the fee FAQ for both the service link and direct visits.
+function showBathFees() {
+  if (location.hash !== '#bath-fees') return;
+  const fees = document.getElementById('bath-fees');
+  if (fees) fees.open = true;
+}
+window.addEventListener('hashchange', showBathFees);
+document.querySelector('a[href="#bath-fees"]')?.addEventListener('click', () => {
+  document.getElementById('bath-fees').open = true;
+});
+showBathFees();
