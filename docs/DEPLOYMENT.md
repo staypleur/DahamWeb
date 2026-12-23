@@ -77,7 +77,7 @@ Mac mini·Caddy 자체 서버에서 **Cloudflare Workers Static Assets**로 이�
 
 ## 방문요양 계산기와 방문 통계
 
-- 계산기는 dist/cost.js의 2026년 일반 주간 수가를 사용한다. 연도 변경 시 고시 제13조 및 제17~19조를 확인해 수가, 한도, 시간 조건과 화면의 기준 연도 및 출처를 함께 갱신한다. 3등급 180분 20회 15%는 171,060원이다.
+- 계산기는 dist/cost.js의 2027년(기본) 및 2026년 일반 주간 수가를 사용한다. 연도 변경 시 고시 제13조 및 제17~19조를 확인해 수가, 한도, 시간 조건과 화면의 기준 연도 및 출처를 함께 갱신한다. 3등급 180분 20회 15%는 2027년 177,570원, 2026년 171,060원이다. 2027년 수가와 한도는 [보건복지부 2026년 10월 30일 발표 자료](https://carefor.co.kr/ct_att/contents_article/0/202611/46945/EK7Q4S4Iuz.pdf#page=9) 9쪽과 11쪽을 참조한다.
 - Cloudflare 대시보드에서 dahamcare.kr 도메인의 Analytics & Logs에서 트래픽을 확인한다. Workers 요청 수에는 이미지 등도 포함된다.
 - 일별 보고서는 프로젝트 루트에서 `python3 scripts/traffic.py`로 조회한다. 기본적으로 DAHAM_ANALYTICS_TOKEN 환경 변수 또는 이 Mac의 Wrangler 인증을 사용한다. 로그인이 만료되면 `npx wrangler@4.177.0 login --scopes account:read zone:read`로 다시 승인한다. 별도 도메인 전용 Zone Read, Analytics Read 토큰은 `python3 scripts/traffic.py --prompt`로 입력한다. 토큰은 저장소나 dist에 넣지 않는다.
 - Cloudflare GraphQL httpRequests1dGroups 사용이 가능한 계정에서 최근 완료된 UTC 7일의 도메인 전체 통계를 표시한다. 고유 IP는 실제 사람 수와 다르며 봇과 공유 IP의 영향을 받는다. 일별 고유 IP의 합은 주간 순방문자 수가 아니다. Web Analytics 비콘이나 상담 클릭 추적은 포함하지 않는다.
