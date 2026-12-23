@@ -1,10 +1,12 @@
 // 보건복지부 2026.10.30 발표자료 붙임 2. 평일 주간 1일 1회 기준.
 const careRates = {
   2027: {
+    bath: {home:51870, vehicle:92140, assisted:83070},
     limits: [0, 2891400, 2682300, 1586300, 1462000, 1254900],
     fees: {30:18110, 60:26280, 90:35420, 120:45080, 150:52560, 180:59190, 210:65940, 240:72740}
   },
   2026: {
+    bath: {home:50100, vehicle:88990, assisted:80230},
     limits: [0, 2512900, 2331200, 1528200, 1409700, 1208900],
     fees: {30:17450, 60:25320, 90:34120, 120:43430, 150:50640, 180:57020, 210:63530, 240:70080}
   }
@@ -16,7 +18,7 @@ const duration = field('minutes');
 
 function estimateCare() {
   const year = field('year').value;
-  const {limits, fees} = careRates[year];
+  const {limits, fees, bath} = careRates[year];
   field('year-label').textContent = year + '년';
   const grade = Number(field('grade').value);
   const limit = limits[grade];
@@ -32,14 +34,18 @@ function estimateCare() {
   const rate = Number(field('rate').value);
   const fee = fees[duration.value];
   field('limit').textContent = won(limit);
-  field('fee').textContent = won(fee);
-  field('note').hidden = grade !== 5;
-  const valid = Number.isInteger(count) && count >= 1 && count <= 31;
+  const baths = Number(field('baths').value);
+  const bathFee = bath[field('bath').value];
+  const valid = Number.isInteger(count) && count >= 0 && count <= 31;
   field('count').setAttribute('aria-invalid', String(!valid));
-  const total = fee * count;
+  field('note').hidden = grade !== 5 || !count;
+  const subtotal = (price, n) => n ? won(price) + ' × ' + n + '회 = ' + won(price * n) : '미이용';
+  field('fee').textContent = valid ? subtotal(fee, count) : '횟수 확인';
+  field('bath-fee').textContent = subtotal(bathFee, baths);
+  const total = fee * count + bathFee * baths;
   const excess = Math.max(0, total - limit);
   const share = Math.round(Math.min(total, limit) * rate / 100);
-  field('result').textContent = valid ? won(share + excess) : '1~31회 사이의 정수를 입력하세요.';
+  field('result').textContent = valid ? won(share + excess) : '방문요양 횟수는 0~31 사이의 정수로 입력하세요.';
   field('detail').textContent = valid
     ? '월 급여비용 ' + won(total) + ' · 한도 내 부담 ' + won(share) + ' · 한도 초과 전액 부담 ' + won(excess)
     : '';
