@@ -19,7 +19,7 @@ GitHub Actions `.github/workflows/update-blog.yml`이 매시간 17분에 확인�
 1. `python scripts/update_blog.py` 실행 또는 GitHub Actions의 `Update latest blog posts`를 실행한다.
 2. `dist/blog/posts.json`에 날짜순 최신 3개와 대표 이미지가 있는지 확인한다.
 3. GitHub Actions가 성공했는지, 해당 변경 커밋이 main에 저장됐는지 확인한다.
-4. 공개 `https://raw.githubusercontent.com/staypleur/-web/main/dist/blog/posts.json`에서 저장 결과를 읽는다.
+4. 공개 `https://raw.githubusercontent.com/staypleur/DahamWeb/main/dist/blog/posts.json`에서 저장 결과를 읽는다.
 5. 홈페이지 블로그 카드에 같은 제목과 링크가 표시되는지 확인한다.
 
 웹페이지는 처음 로드할 때 배포 당시의 데이터로 먼저 표시한 뒤 공개 최신 데이터로 바꾼다.

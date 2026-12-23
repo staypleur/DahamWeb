@@ -1250,7 +1250,7 @@ footer .brand-wordmark strong {
   position:absolute;
   inset:0;
   z-index:-1;
-  background-image:linear-gradient(90deg,rgba(248,250,241,.98) 0%,rgba(248,250,241,.94) 32%,rgba(248,250,241,.67) 60%,rgba(248,250,241,.42) 100%),url('care.png');
+  background-image:linear-gradient(90deg,rgba(248,250,241,.98) 0%,rgba(248,250,241,.94) 32%,rgba(248,250,241,.67) 60%,rgba(248,250,241,.42) 100%),url('care.webp');
   background-size:cover;
   background-position:center 43%;
   background-repeat:no-repeat
@@ -1310,7 +1310,7 @@ footer .brand-wordmark strong {
     min-height:580px
   }
   .hero::before {
-    background-image:linear-gradient(90deg,rgba(248,250,241,.94),rgba(248,250,241,.78)),url('care.png');
+    background-image:linear-gradient(90deg,rgba(248,250,241,.94),rgba(248,250,241,.78)),url('care-mobile.webp');
     background-position:63% center
   }
   .hero-copy {

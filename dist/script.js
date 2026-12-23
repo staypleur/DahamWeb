@@ -19,7 +19,7 @@ guideChoices.forEach(choice => choice.addEventListener('click', () => {
 }));
 
 // A public feed maintained by GitHub Actions; no visitor credentials are used.
-const blogDataRoot = 'https://raw.githubusercontent.com/staypleur/-web/main/dist/blog/';
+const blogDataRoot = 'https://raw.githubusercontent.com/staypleur/DahamWeb/main/dist/blog/';
 async function refreshBlogCards(root) {
   try {
     const response = await fetch(`${root}posts.json?t=${Math.floor(Date.now() / 900000)}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
