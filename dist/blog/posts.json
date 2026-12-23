@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-23T02:23:25+00:00",
+  "updatedAt": "2026-12-23T22:58:32+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224528794089",
+      "title": "화성 봉담 장기요양등급 신청, 병원부터 가야 할까요? 의사소견서 발급 안내",
+      "url": "https://blog.naver.com/gilbert61/224528794089",
+      "date": "2026.12.24",
+      "image": "latest-224528794089.png"
+    },
     {
       "id": "224527455030",
       "title": "화성시 65세 이상 어르신 버스비 지원과 봉담 기안동 방문요양 상담 안내",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224526355555",
       "date": "2026.12.22",
       "image": "latest-224526355555.png"
-    },
-    {
-      "id": "224524594021",
-      "title": "화성 기배동·안녕동 방문요양, 장기요양등급 신청 전에도 상담할 수 있나요?",
-      "url": "https://blog.naver.com/gilbert61/224524594021",
-      "date": "2026.12.21",
-      "image": "latest-224524594021.png"
     }
   ]
 }
