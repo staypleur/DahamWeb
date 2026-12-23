@@ -1,6 +1,8 @@
 """Read the previous seven complete UTC days of Cloudflare zone statistics."""
 import datetime as dt
+import argparse
 import getpass
+import subprocess
 import json
 import os
 import urllib.error
@@ -48,8 +50,30 @@ def report(token):
               format(row['sum']['pageViews'], '10,'), format(row['sum']['requests'], '10,'))
 
 
-if __name__ == '__main__':
+def wrangler_token():
+    """Use the existing local OAuth session without printing or persisting its token."""
     try:
-        report(os.getenv('DAHAM_ANALYTICS_TOKEN') or getpass.getpass('Cloudflare 읽기 전용 토큰: '))
+        result = subprocess.run(
+            ['npx', '--offline', 'wrangler@4.177.0', 'auth', 'token'],
+            capture_output=True, text=True, check=True, timeout=30,
+            env={**os.environ, 'WRANGLER_HIDE_BANNER': 'true'})
+    except (OSError, subprocess.SubprocessError):
+        raise SystemExit('Wrangler 로그인 상태와 로컬 설치를 확인하세요.') from None
+    lines = result.stdout.strip().splitlines()
+    if not lines or len(lines[-1].split()) != 1:
+        raise SystemExit('Wrangler 인증 정보를 확인할 수 없습니다.')
+    return lines[-1]
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='다함 홈페이지 최근 7일 Cloudflare 도메인 통계')
+    parser.add_argument('--prompt', action='store_true', help='읽기 전용 API 토큰 직접 입력')
+    args = parser.parse_args()
+    try:
+        if args.prompt:
+            token = getpass.getpass('Cloudflare 읽기 전용 토큰: ')
+        else:
+            token = os.getenv('DAHAM_ANALYTICS_TOKEN') or wrangler_token()
+        report(token)
     except urllib.error.URLError as error:
         raise SystemExit('Cloudflare 조회 실패: ' + str(error.reason)) from None
