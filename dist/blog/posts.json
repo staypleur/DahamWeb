@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-23T22:58:32+00:00",
+  "updatedAt": "2026-12-24T22:57:32+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224530094772",
+      "title": "화성 봉담 방문요양｜크리스마스에 부모님과 돌봄 이야기를 꺼내는 세 가지 질문",
+      "url": "https://blog.naver.com/gilbert61/224530094772",
+      "date": "2026.12.25",
+      "image": "latest-224530094772.png"
+    },
     {
       "id": "224528794089",
       "title": "화성 봉담 장기요양등급 신청, 병원부터 가야 할까요? 의사소견서 발급 안내",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224527455030",
       "date": "2026.12.23",
       "image": "latest-224527455030.png"
-    },
-    {
-      "id": "224526355555",
-      "title": "65세 이상 혜택, 기초연금 통신비 감면과 복지멤버십 신청 방법",
-      "url": "https://blog.naver.com/gilbert61/224526355555",
-      "date": "2026.12.22",
-      "image": "latest-224526355555.png"
     }
   ]
 }
