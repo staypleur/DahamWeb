@@ -17,6 +17,8 @@ const field = id => cost.querySelector('#cost-' + id);
 const duration = field('minutes');
 
 function estimateCare() {
+  field('status').textContent = '';
+  field('manual').hidden = true;
   const year = field('year').value;
   const {limits, fees, bath} = careRates[year];
   field('year-label').textContent = year + '년';
@@ -44,6 +46,25 @@ function estimateCare() {
   field('bath-fee').textContent = subtotal(bathFee, baths);
   const total = fee * count + bathFee * baths;
   const excess = Math.max(0, total - limit);
+  field('copy').disabled = !valid;
+  field('budget').hidden = !valid;
+  if (valid) {
+    const left = Math.max(0, limit - total);
+    const percent = total / limit * 100;
+    field('meter').value = Math.min(100, percent);
+    field('percent').textContent = percent.toFixed(1) + '% 사용';
+    field('balance').textContent = excess ? '한도 초과 ' + won(excess) : '남은 한도 ' + won(left);
+    field('budget').classList.toggle('over', excess > 0);
+    const careMore = Math.min(31 - count, Math.floor(left / fee));
+    const bathMore = Math.min(5 - baths, Math.floor(left / bathFee));
+    const options = [];
+    if (careMore) options.push('방문요양 ' + duration.value + '분 ' + careMore + '회');
+    if (bathMore) options.push('방문목욕 ' + bathMore + '회');
+    field('extra').textContent = options.length
+      ? '한도 내 추가 예상 · ' + options.join(' 또는 ')
+      : '현재 조건에서 한도 내 추가 이용은 어렵습니다.';
+    field('budget').querySelector('small').hidden = !options.length;
+  }
   const share = Math.round(Math.min(total, limit) * rate / 100);
   field('result').textContent = valid ? won(share + excess) : '방문요양 횟수는 0~31 사이의 정수로 입력하세요.';
   field('detail').textContent = valid
@@ -53,3 +74,36 @@ function estimateCare() {
 cost.addEventListener('input', estimateCare);
 window.addEventListener('pageshow', estimateCare);
 estimateCare();
+
+field('reset').addEventListener('click', () => {
+  for (const id of ['year', 'grade', 'bath', 'baths', 'rate']) {
+    const select = field(id);
+    select.value = Array.from(select.options).find(option => option.defaultSelected)?.value ?? select.options[0].value;
+  }
+  field('count').value = field('count').defaultValue;
+  duration.value = '180';
+  estimateCare();
+  field('status').textContent = '처음 설정으로 돌아갔습니다.';
+});
+
+field('copy').addEventListener('click', async () => {
+  const text = [
+    '다함재가복지센터 · ' + field('year-label').textContent + ' 월 예상 본인부담금 ' + field('result').textContent,
+    field('grade').value + '등급 · 본인부담률 ' + field('rate').value + '%',
+    '방문요양 ' + duration.value + '분 · ' + field('fee').textContent,
+    '방문목욕 ' + field('bath').selectedOptions[0].textContent + ' · ' + field('bath-fee').textContent,
+    field('detail').textContent,
+    '월 한도 ' + field('limit').textContent + ' · ' + field('balance').textContent,
+    field('extra').textContent + ' (택일, 일정 확인 필요)',
+    'https://dahamcare.kr/#cost'
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    field('status').textContent = '계산 결과를 복사했습니다.';
+  } catch {
+    field('manual').value = text;
+    field('manual').hidden = false;
+    field('manual').select();
+    field('status').textContent = '아래 내용을 직접 복사해 주세요.';
+  }
+});
