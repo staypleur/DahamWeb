@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-24T22:57:32+00:00",
+  "updatedAt": "2026-12-25T22:58:09+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224531084975",
+      "title": "65세 미만 장기요양등급 신청, 의사소견서 없이 진단서로 먼저 접수할 수 있나요? 화성 봉담 방문요양",
+      "url": "https://blog.naver.com/gilbert61/224531084975",
+      "date": "2026.12.26",
+      "image": "latest-224531084975.png"
+    },
     {
       "id": "224530094772",
       "title": "화성 봉담 방문요양｜크리스마스에 부모님과 돌봄 이야기를 꺼내는 세 가지 질문",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224528794089",
       "date": "2026.12.24",
       "image": "latest-224528794089.png"
-    },
-    {
-      "id": "224527455030",
-      "title": "화성시 65세 이상 어르신 버스비 지원과 봉담 기안동 방문요양 상담 안내",
-      "url": "https://blog.naver.com/gilbert61/224527455030",
-      "date": "2026.12.23",
-      "image": "latest-224527455030.png"
     }
   ]
 }
