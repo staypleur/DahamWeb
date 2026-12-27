@@ -1,8 +1,15 @@
 {
   "source": "https://rss.blog.naver.com/gilbert61.xml",
-  "updatedAt": "2026-12-25T22:58:09+00:00",
+  "updatedAt": "2026-12-27T00:51:46+00:00",
   "checkedMonth": "2026-12",
   "posts": [
+    {
+      "id": "224532223693",
+      "title": "장기요양등급 신청 후 결과는 언제 나오나요? 방문조사와 30일 기준｜화성 봉담 방문요양",
+      "url": "https://blog.naver.com/gilbert61/224532223693",
+      "date": "2026.12.27",
+      "image": "latest-224532223693.png"
+    },
     {
       "id": "224531084975",
       "title": "65세 미만 장기요양등급 신청, 의사소견서 없이 진단서로 먼저 접수할 수 있나요? 화성 봉담 방문요양",
@@ -16,13 +23,6 @@
       "url": "https://blog.naver.com/gilbert61/224530094772",
       "date": "2026.12.25",
       "image": "latest-224530094772.png"
-    },
-    {
-      "id": "224528794089",
-      "title": "화성 봉담 장기요양등급 신청, 병원부터 가야 할까요? 의사소견서 발급 안내",
-      "url": "https://blog.naver.com/gilbert61/224528794089",
-      "date": "2026.12.24",
-      "image": "latest-224528794089.png"
     }
   ]
 }
