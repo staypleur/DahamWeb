@@ -21,6 +21,16 @@ def download(url):
             raise ValueError('Source exceeds size limit')
         return data, response.headers.get_content_type()
 
+def classify(category, title):
+    if '센터소식' in category.replace(' ', '') or re.search(r'어버이날|명절 선물|센터 행사', title):
+        return '센터 소식'
+    if re.search(r'기초연금|버스비|교통비|복지멤버십|통신비|복지 혜택|지원금|감면', title):
+        return '복지 혜택'
+    if re.search(r'등급\s*(신청|판정|갱신|변경)|인정신청|장기요양보험|의사소견서|월 한도|본인부담|수가표', title):
+        return '장기요양 제도'
+    return '방문요양 이용'
+
+
 def refresh():
     feed, _ = download(FEED)
     items = ET.fromstring(feed).findall('./channel/item')
@@ -36,7 +46,7 @@ def refresh():
         title = html.unescape(item.findtext('title', '')).strip()
         if not title:
             continue
-        entries.append({'id': post_id[1], 'title': title, 'url': 'https://blog.naver.com/gilbert61/' + post_id[1], 'date': date.strftime('%Y.%m.%d'), 'image': ''})
+        entries.append({'id': post_id[1], 'title': title, 'url': 'https://blog.naver.com/gilbert61/' + post_id[1], 'date': date.strftime('%Y.%m.%d'), 'topic': classify(item.findtext('category', ''), title), 'image': ''})
         match = re.search(r'<img\b[^>]*src=[\"\']([^\"\']+)', item.findtext('description', ''), re.I)
         if match:
             image_url = html.unescape(match[1])
@@ -44,8 +54,18 @@ def refresh():
             if urlparse(image_url).scheme == 'https' and host.endswith('.pstatic.net'):
                 images[post_id[1]] = image_url
     entries.sort(key=lambda entry: entry['date'], reverse=True)
-    entries = entries[:3]
-    if len(entries) != 3:
+    selected = []
+    counts = {}
+    seen = set()
+    for entry in entries:
+        topic = entry['topic']
+        if entry['id'] in seen or counts.get(topic, 0) >= 3:
+            continue
+        selected.append(entry)
+        seen.add(entry['id'])
+        counts[topic] = counts.get(topic, 0) + 1
+    entries = selected
+    if len(entries) < 3:
         raise ValueError('Feed must provide three valid posts; keeping existing data')
     DEST.mkdir(parents=True, exist_ok=True)
     # Fetch everything before publishing metadata. A failed fetch leaves the prior feed intact.
@@ -63,10 +83,10 @@ def refresh():
             path.write_bytes(data)
     target = DEST / 'posts.json'
     previous = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {}
-    updated_at = previous.get('updatedAt') if previous.get('posts') == entries else None
+    updated_at = previous.get('updatedAt') if previous.get('posts') == entries[:3] and previous.get('more') == entries[3:] else None
     updated_at = updated_at or datetime.now(timezone.utc).isoformat(timespec='seconds')
     checked_month = datetime.now(timezone.utc).strftime('%Y-%m')
-    payload = json.dumps({'source': FEED, 'updatedAt': updated_at, 'checkedMonth': checked_month, 'posts': entries}, ensure_ascii=False, indent=2) + '\n'
+    payload = json.dumps({'source': FEED, 'updatedAt': updated_at, 'checkedMonth': checked_month, 'posts': entries[:3], 'more': entries[3:]}, ensure_ascii=False, indent=2) + '\n'
     if not target.exists() or target.read_text(encoding='utf-8') != payload:
         temporary = target.with_suffix('.tmp')
         temporary.write_text(payload, encoding='utf-8')

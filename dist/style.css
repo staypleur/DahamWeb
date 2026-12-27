@@ -1726,3 +1726,25 @@ html { scroll-padding-bottom:112px }
   #prep-list label { padding:12px 8px; gap:10px }
   .guide-options button { min-width:0; overflow-wrap:anywhere }
 }
+
+#news-filters:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 24px
+}
+#news-filters button {
+  border:1px solid #c2d2ae;
+  border-radius:24px;
+  background:white;
+  color:var(--dark);
+  cursor:pointer;
+  min-height:44px;
+  padding:6px 17px;
+  font-weight:600
+}
+#news-filters button:hover { background:var(--light) }
+#news-filters button[aria-pressed=true] { color:white; background:var(--green); border-color:var(--green) }
+@media(max-width:540px) {
+  #news-filters button { font-size:15px; padding:6px 10px }
+}

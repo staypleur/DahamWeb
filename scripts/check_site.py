@@ -43,10 +43,16 @@ def check():
         if not url.path and url.fragment and url.fragment not in page.ids:
             page.errors.append(f"Missing anchor: {reference}")
 
-    posts = json.loads((ROOT / "blog/posts.json").read_text(encoding="utf-8"))["posts"]
+    feed = json.loads((ROOT / "blog/posts.json").read_text(encoding="utf-8"))
+    posts = feed["posts"]
     if len(posts) != 3:
         page.errors.append("Expected three blog posts")
-    for post in posts:
+    cards = posts + feed["more"]
+    if len({item["id"] for item in cards}) != len(cards):
+        page.errors.append("Duplicate blog posts")
+    for post in cards:
+        if post["topic"] not in {"센터 소식", "복지 혜택", "장기요양 제도", "방문요양 이용"}:
+            page.errors.append("Invalid blog topic")
         if not re.fullmatch(r"https://blog\.naver\.com/gilbert61/\d+", post["url"]):
             page.errors.append(f"Invalid blog URL: {post['url']}")
         image = post.get("image", "")

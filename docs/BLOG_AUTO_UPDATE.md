@@ -6,7 +6,7 @@ GitHub Actions `.github/workflows/update-blog.yml`이 매시간 17분에 확인�
 
 ## 데이터와 권한
 
-- `scripts/update_blog.py`: 최신 게시글 3개의 제목, 날짜, URL, 대표 이미지만 수집한다.
+- `scripts/update_blog.py`: 공개 RSS의 글을 주제별 최신 3개씩 수집한다. 센터소식 분류와 제목 키워드로 센터 소식, 복지 혜택, 장기요양 제도, 방문요양 이용 순으로 판별한다.
 - `dist/blog/posts.json`과 `latest-게시글번호` 이미지 파일이 데이터 저장소다.
 - GitHub Actions의 해당 저장소 전용 `GITHUB_TOKEN`으로 데이터 변경을 main에 커밋한다.
 - 별도 개인 토큰이나 비밀값은 필요 없다. 공개 블로그 정보만 저장한다.
@@ -17,7 +17,7 @@ GitHub Actions `.github/workflows/update-blog.yml`이 매시간 17분에 확인�
 ## 읽기와 확인
 
 1. `python scripts/update_blog.py` 실행 또는 GitHub Actions의 `Update latest blog posts`를 실행한다.
-2. `dist/blog/posts.json`에 날짜순 최신 3개와 대표 이미지가 있는지 확인한다.
+2. `dist/blog/posts.json`에 최신 3개(posts)와 추가 주제별 글(more), 대표 이미지가 있는지 확인한다.
 3. GitHub Actions가 성공했는지, 해당 변경 커밋이 main에 저장됐는지 확인한다.
 4. 공개 `https://raw.githubusercontent.com/staypleur/DahamWeb/main/dist/blog/posts.json`에서 저장 결과를 읽는다.
 5. 홈페이지 블로그 카드에 같은 제목과 링크가 표시되는지 확인한다.
