@@ -122,3 +122,61 @@ document.querySelector('a[href="#bath-fees"]')?.addEventListener('click', () => 
   document.getElementById('bath-fees').open = true;
 });
 showBathFees();
+
+// Keep the header in sync with the section below it, including direct links.
+(() => {
+  const header = document.querySelector('header');
+  const links = [...document.querySelectorAll('#nav a')];
+  const sections = [...document.querySelectorAll('main > section, #contact')];
+  const parent = {'service-area': 'services', process: 'start-guide'};
+  let pending = false;
+  function update() {
+    pending = false;
+    const line = header.getBoundingClientRect().bottom + Math.min(90, innerHeight * .15);
+    const section = sections.find(item => {
+      const rect = item.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+    const id = section?.id;
+    for (const link of links) {
+      if (id && link.hash === '#' + (parent[id] || id)) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule() {
+    if (!pending) requestAnimationFrame(update);
+    pending = true;
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  update();
+})();
+
+// Static same-origin counters. Never include form values or destination URLs.
+(() => {
+  if (!['dahamcare.kr', 'www.dahamcare.kr'].includes(location.hostname) ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  function count(action) {
+    fetch('/metrics/' + action + '.txt', {
+      cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer',
+      mode:'same-origin', keepalive:true
+    }).catch(() => {});
+  }
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.protocol === 'tel:') count('phone');
+    else if (link.hostname === 'talk.naver.com') count('talk');
+    else if (link.hostname === 'map.naver.com') count('directions');
+  });
+  const fields = document.querySelector('.cost-fields');
+  function firstChange(event) {
+    if (!event.isTrusted || !event.target.matches('input,select')) return;
+    fields.removeEventListener('input', firstChange);
+    count('calculator');
+  }
+  fields.addEventListener('input', firstChange);
+})();
