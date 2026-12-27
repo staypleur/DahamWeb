@@ -1704,3 +1704,25 @@ html { scroll-padding-bottom:112px }
 #cost-reset { color:white; background:transparent }
 #cost-copy:disabled { opacity:.55; cursor:default }
 #cost-manual { width:100%; font:inherit }
+
+/* 상담 준비 */
+.guide-content p { font-size:16px }
+.guide-content a { display:inline-block; padding:8px 0; color:var(--green); font-weight:700 }
+.prep-count { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px }
+#prep-status { font-weight:700; color:var(--green) }
+#prep-reset { min-height:44px; border:0; background:transparent; color:var(--dark); text-decoration:underline; cursor:pointer }
+#prep-meter { width:100%; height:18px; accent-color:var(--green) }
+#prep-list li { padding:0; border:0 }
+#prep-list label { display:flex; gap:14px; align-items:flex-start; padding:15px; border-radius:12px; cursor:pointer }
+#prep-list li + li { margin-top:5px }
+#prep-list label:hover { background:#f6f8f1 }
+#prep-list label:has(:checked) { background:var(--light) }
+#prep-list input { width:23px; height:23px; flex:none; margin:3px 0 0; accent-color:var(--green); cursor:pointer }
+#prep-list input:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+#prep-list span { margin:0; color:#515e48; line-height:1.65 }
+#prep-list strong { color:var(--dark); margin-bottom:4px; font-size:17px }
+@media(max-width:720px) {
+  .guide-content { padding:20px 16px }
+  #prep-list label { padding:12px 8px; gap:10px }
+  .guide-options button { min-width:0; overflow-wrap:anywhere }
+}

@@ -10,13 +10,39 @@ copyAddress?.addEventListener('click', async () => {
 });
 
 const guideChoices = document.querySelectorAll('[data-guide]');
+const prepList = document.querySelector('#prep-list');
+const prepMeter = document.querySelector('#prep-meter');
+
+function updatePrep() {
+  const active = prepList.querySelectorAll('li:not([hidden]) input');
+  const done = [...active].filter(item => item.checked).length;
+  prepMeter.max = active.length;
+  prepMeter.value = done;
+  document.querySelector('#prep-status').textContent = done === active.length
+    ? '상담 준비 완료 (' + done + '/' + active.length + ')'
+    : active.length + '개 중 ' + done + '개 확인';
+}
+
 guideChoices.forEach(choice => choice.addEventListener('click', () => {
   guideChoices.forEach(button => {
     const selected = button === choice;
     button.setAttribute('aria-pressed', String(selected));
-    document.querySelector(`#guide-${button.dataset.guide}`).hidden = !selected;
+    document.querySelector('#guide-' + button.dataset.guide).hidden = !selected;
   });
+  const ready = choice.dataset.guide === 'ready';
+  document.querySelector('#prep-title').textContent = ready
+    ? '방문 일정과 비용을 함께 살펴봅니다' : '등급 신청부터 도와드립니다';
+  document.querySelector('#prep-help').textContent = ready
+    ? '필요한 돌봄과 원하는 방문 시간을 말씀해 주세요. 이용 계획에 맞춰 일정과 예상 비용을 안내합니다.'
+    : '인정서가 없어도 괜찮습니다. 지금 필요한 도움을 말씀해 주시면 신청 절차를 안내해 드립니다.';
+  updatePrep();
 }));
+prepList.addEventListener('change', updatePrep);
+document.querySelector('#prep-reset').addEventListener('click', () => {
+  prepList.querySelectorAll('input').forEach(item => { item.checked = false; });
+  updatePrep();
+});
+updatePrep();
 
 // A public feed maintained by GitHub Actions; no visitor credentials are used.
 const blogDataRoot = 'https://raw.githubusercontent.com/staypleur/DahamWeb/main/dist/blog/';
