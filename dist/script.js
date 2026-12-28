@@ -132,7 +132,7 @@ showBathFees();
   let pending = false;
   function update() {
     pending = false;
-    const line = header.getBoundingClientRect().bottom + Math.min(90, innerHeight * .15);
+    const line = Math.max(0, header.getBoundingClientRect().bottom) + Math.min(90, innerHeight * .15);
     const section = sections.find(item => {
       const rect = item.getBoundingClientRect();
       return rect.top <= line && rect.bottom > line;
@@ -179,4 +179,21 @@ showBathFees();
     count('calculator');
   }
   fields.addEventListener('input', firstChange);
+})();
+
+// Keep only the display preference, never the visitor's care schedule.
+(() => {
+  const controls = [...document.querySelectorAll('#text-size button')];
+  function applySize(size) {
+    document.documentElement.dataset.size = size;
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.size === size)));
+  }
+  try {
+    const saved = localStorage.getItem('daham-text-size');
+    if (controls.some(button => button.dataset.size === saved)) applySize(saved);
+  } catch { /* The controls also work with storage disabled. */ }
+  controls.forEach(button => button.addEventListener('click', () => {
+    applySize(button.dataset.size);
+    try { localStorage.setItem('daham-text-size', button.dataset.size); } catch {}
+  }));
 })();
